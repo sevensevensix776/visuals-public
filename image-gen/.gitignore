@@ -1,0 +1,8 @@
+node_modules/
+output/
+data/
+# Pictures of real people stay local: an image model cannot draw a likeness reliably (see docs/STYLE.md).
+# Work-in-progress drafts in these folders stay untracked; the finished pictures already in git are unaffected.
+refs/
+776-practical/*
+776-lowfi/*

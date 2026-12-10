@@ -1,0 +1,19 @@
+{
+  "name": "diagram-gen",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Render Mermaid or D2 into beautiful themed SVG (light + dark) + a social PNG, via swappable brand theme packs. Author the diagram with AI; this owns theme + render + self-heal. Renders via Playwright/Chromium (system Chrome if present, else a bundled build) — no extra browser to manage.",
+  "bin": {
+    "diagram-gen": "render.mjs"
+  },
+  "scripts": {
+    "example": "node render.mjs examples/pipeline.mmd --pack cerebro --png"
+  },
+  "dependencies": {
+    "d3-sankey": "^0.12.3",
+    "mermaid": "^11.6.0",
+    "opentype.js": "2.0.0",
+    "playwright": "1.61.1"
+  }
+}

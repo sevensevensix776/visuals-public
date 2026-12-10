@@ -1,0 +1,11 @@
+# Shape of a real repro: three small sibling nodes whose value lines used to hit the next label.
+title: Anonymised repro: small stacked nodes
+suffix:  commits
+accent: Hub
+Total,Hub,355
+Total,Engine,1178
+Total,Service,114
+Total,Tools,13
+Hub,Api,248
+Hub,Web,46
+Hub,Mobile app,61

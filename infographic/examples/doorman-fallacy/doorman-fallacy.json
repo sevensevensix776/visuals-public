@@ -1,0 +1,29 @@
+{
+  "kicker": "The doorman fallacy",
+  "headline": "Swap the doorman for an automatic door and you save a salary.",
+  "aside": "You also lose whatever else he was doing. Nobody wrote that part down.",
+  "size": "landscape",
+  "style": "lowfi",
+  "panels": [
+    {
+      "label": "The doorman",
+      "title": "What he did all day",
+      "items": [
+        "Knew the regulars, and which ones tipped",
+        "Kept the sketchy guy out of the lobby",
+        "Got you a cab in the rain",
+        "Took bags, signed for packages",
+        "Made the place feel like it cost more"
+      ],
+      "prompt": "A hotel doorman in a long coat and cap at a Manhattan hotel entrance at dusk, smiling and holding the door for a guest with a suitcase, one arm raised to hail a taxi."
+    },
+    {
+      "label": "The door",
+      "title": "What it does",
+      "items": ["Opens", "Closes"],
+      "dim": true,
+      "prompt": "An empty modern hotel entrance with a sliding glass automatic door at night, wet pavement, a single suitcase left on the sidewalk, a taxi driving past without stopping. Nobody in frame."
+    }
+  ],
+  "footer": "Rory Sutherland's name for it. Describe a job by its most obvious task, cut that task, and the stuff nobody measured goes with it. Worth remembering before you hand a role to AI."
+}

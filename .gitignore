@@ -1,0 +1,30 @@
+# Compiled Go binaries (build with: cd page && go build -o ../bin/page .)
+bin/page
+bin/page.*
+page/page
+# Dependencies
+node_modules/
+# Render outputs and scratch
+output/
+out/
+*.log
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+# OS and editor
+.DS_Store
+*~
+*.swp
+# Drafts of example pictures (keep the final one only)
+infographic/examples/*/img/*-crop.png
+infographic/examples/*/img/team-sketch.png
+infographic/examples/*/img/team-sketch-v2.png
+
+# Switzer is not redistributable (ITF Free Font License): keep your own copy in theme/fonts/ (see install.sh fonts)
+theme/fonts/Switzer-*.ttf
+page/doc/assets/Switzer-*.ttf
+# House theme seal image, local only
+page/seal.png
+theme/fonts/LICENSE.txt

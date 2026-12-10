@@ -1,0 +1,4 @@
+{"source":"sample request logs","as_of":"2026-11-23T22:30:03Z",
+ "query":"SELECT substr(timestamp,6,5) AS Day, count(*) AS \"MCP requests\"\nFROM logs\nWHERE service='api' AND timestamp >= date(:today,'-2 days')\nGROUP BY Day ORDER BY Day",
+ "params":{"today":"2026-11-23"},
+ "columns":["Day","MCP requests"],"rows":[["11-21",1140],["11-22",1018],["11-23",1075]]}

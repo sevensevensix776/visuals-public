@@ -1,0 +1,21 @@
+{
+  "kicker": "visuals",
+  "headline": "Describe the image. Claude builds it.",
+  "aside": "Then you fix the words.",
+  "panels": [
+    {
+      "label": "By hand",
+      "title": "What it used to take",
+      "items": ["Open Figma", "Find the logo file", "Hunt for the purple hex code", "Export, post, notice the typo", "Do it again"],
+      "prompt": "One tired person at a desk surrounded by scattered sticky notes, color swatches and crumpled paper, holding their head.",
+      "dim": true
+    },
+    {
+      "label": "With visuals",
+      "title": "What it takes now",
+      "items": ["Say the idea in Claude Code", "Read the image it renders", "Change a line in the spec"],
+      "prompt": "One relaxed person at a laptop talking to a small friendly robot, who holds up one finished poster with a purple accent."
+    }
+  ],
+  "footer": "Try: \"make me a share image of this idea\". The image lands on your Mac. You decide if it posts."
+}

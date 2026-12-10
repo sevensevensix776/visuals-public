@@ -1,0 +1,3 @@
+#!/bin/sh
+# Prints the repo path. The skills use it to find the docs.
+cd "$(dirname "$(realpath "$0")")/.." && pwd

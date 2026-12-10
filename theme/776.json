@@ -1,0 +1,152 @@
+{
+  "name": "776",
+  "note": "The one source for the 776 look, matched to 776nyc.com. infographic, diagram-gen and the example scripts read this file. Change a colour or font here, never in a tool.",
+  "colors": {
+    "ink": "#101110",
+    "panel": "#1a1a19",
+    "paper": "#e7e6de",
+    "muted": "#a6a69e",
+    "line": "rgba(231,230,222,.16)",
+    "accent": "#776bce",
+    "lavender": "#aca4e1",
+    "body": "#c9c8c0",
+    "list": "#d6d5ce",
+    "dimBullet": "#4a4a47"
+  },
+  "font": {
+    "family": "Switzer",
+    "fallback": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "files": {
+      "regular": "Switzer-Regular.ttf",
+      "italic": "Switzer-Italic.ttf",
+      "medium": "Switzer-Medium.ttf",
+      "semibold": "Switzer-Semibold.ttf"
+    },
+    "headlineTracking": "-.05em"
+  },
+  "pictureStyles": {
+    "quick": "Simple low-fidelity line doodle on warm off-white paper: thin grey pencil outlines, simple rounded figures with dot eyes, few strokes, no shading, lots of empty paper, a few small lavender and purple (#776BCE) accents. Like a quick whiteboard sketch. No text, no letters, no logos.",
+    "faces": "Simple line doodle on warm off-white paper: thin grey pencil outlines, simple rounded figures with friendly faces (dot eyes, tiny eyebrows, open smiling mouths, light rosy cheeks), few strokes, no shading, lots of empty paper, a few small lavender and purple (#776BCE) accents. No text, no letters, no logos.",
+    "lowfi": "Colored pencil doodle on warm off-white paper: dark pencil outlines, most of the scene left as outlines on paper with soft lavender and purple (#776BCE) fill on only a few things (some clothing, one object, the accents), friendly characters with expressive faces (eyes, eyebrows, smiles, a little cheek color), natural poses and a few motion lines, light pencil texture, plenty of empty paper. About a quarter more detail than a quick sketch, still clearly hand-drawn. No text, no letters, no logos.",
+    "sketch": "Pencil sketch on warm off-white paper, loose confident lines, cross-hatching, one purple (#776BCE) ink accent. Keep faces simple and generic. No text, no letters, no logos.",
+    "line": "Single continuous thin purple (#776BCE) line drawing on a pale grey background, no fill, no shading, lots of empty space. No text, no letters, no logos.",
+    "photo": "Black and white documentary photograph, natural light, fine film grain, high contrast, New York street-level realism. No text, no letters, no signs with words, no logos.",
+    "photo-accent": "Black and white documentary photograph, natural light, fine film grain, high contrast. The only colour in the frame is one small soft purple (#776BCE) light or object. No text, no letters, no signs with words, no logos.",
+    "illustration": "Detailed colored pencil illustration on warm off-white paper: shaded pencil drawing with perspective and depth, realistic proportions, expressive natural faces, varied hair and clothing, soft cross-hatching, lavender and purple (#776BCE) used on a few key things. Like a children's book illustration. No text, no letters, no logos."
+  },
+  "diagram": {
+    "mermaid": {
+      "light": {
+        "background": "transparent",
+        "primaryColor": "#f4f3ee",
+        "primaryTextColor": "#101110",
+        "primaryBorderColor": "#b9b8b0",
+        "lineColor": "#a6a69e",
+        "secondaryColor": "#e6e3f6",
+        "tertiaryColor": "#ecebe4",
+        "mainBkg": "#f4f3ee",
+        "nodeBorder": "#b9b8b0",
+        "nodeTextColor": "#101110",
+        "clusterBkg": "#ecebe4",
+        "clusterBorder": "#cfcec6",
+        "titleColor": "#101110",
+        "edgeLabelBackground": "#e7e6de"
+      },
+      "dark": {
+        "background": "transparent",
+        "primaryColor": "#1a1a19",
+        "primaryTextColor": "#e7e6de",
+        "primaryBorderColor": "#4a4a47",
+        "lineColor": "#a6a69e",
+        "secondaryColor": "#24213a",
+        "tertiaryColor": "#161615",
+        "mainBkg": "#1a1a19",
+        "nodeBorder": "#4a4a47",
+        "nodeTextColor": "#e7e6de",
+        "clusterBkg": "#161615",
+        "clusterBorder": "#2e2e2c",
+        "titleColor": "#e7e6de",
+        "edgeLabelBackground": "#101110"
+      }
+    },
+    "tokens": {
+      "light": {
+        "VAR_ACCENT": "#776bce",
+        "VAR_ACCENT_TINT": "#e6e3f6",
+        "VAR_ACCENT_INK": "#3c3776",
+        "VAR_MUTED": "#a6a69e",
+        "VAR_LINE": "#6f6e68",
+        "VAR_INK": "#101110",
+        "VAR_SURFACE": "#f4f3ee",
+        "VAR_BORDER": "#cfcec6",
+        "VAR_BLOCKED": "#b5544f",
+        "VAR_BLOCKED_TINT": "#f3e4e2"
+      },
+      "dark": {
+        "VAR_ACCENT": "#776bce",
+        "VAR_ACCENT_TINT": "#24213a",
+        "VAR_ACCENT_INK": "#aca4e1",
+        "VAR_MUTED": "#a6a69e",
+        "VAR_LINE": "#a6a69e",
+        "VAR_INK": "#e7e6de",
+        "VAR_SURFACE": "#1a1a19",
+        "VAR_BORDER": "#34342f",
+        "VAR_BLOCKED": "#d98a84",
+        "VAR_BLOCKED_TINT": "#2e1f1e"
+      }
+    },
+    "pageBg": {
+      "light": "#e7e6de",
+      "dark": "#101110"
+    },
+    "d2Overrides": {
+      "light": {
+        "N1": "#101110",
+        "N2": "#2e2e2c",
+        "N3": "#6f6e68",
+        "N4": "#f4f3ee",
+        "N5": "#cfcec6",
+        "N6": "#ecebe4",
+        "N7": "#e7e6de",
+        "B1": "#6f6e68",
+        "B2": "#a6a69e",
+        "B3": "#b9b8b0",
+        "B4": "#ecebe4",
+        "B5": "#f1f0ea",
+        "B6": "#f4f3ee",
+        "AA2": "#776bce",
+        "AA4": "#f4f3ee",
+        "AA5": "#f1f0ea",
+        "AB4": "#ecebe4",
+        "AB5": "#f1f0ea"
+      },
+      "dark": {
+        "N1": "#e7e6de",
+        "N2": "#d6d5ce",
+        "N3": "#a6a69e",
+        "N4": "#1a1a19",
+        "N5": "#4a4a47",
+        "N6": "#1a1a19",
+        "N7": "#101110",
+        "B1": "#6f6e68",
+        "B2": "#4a4a47",
+        "B3": "#2e2e2c",
+        "B4": "#1a1a19",
+        "B5": "#161615",
+        "B6": "#1a1a19",
+        "AA2": "#aca4e1",
+        "AA4": "#1a1a19",
+        "AA5": "#161615",
+        "AB4": "#1a1a19",
+        "AB5": "#161615"
+      }
+    }
+  },
+  "pictureStyleLadder": [
+    "quick",
+    "faces",
+    "lowfi",
+    "illustration"
+  ],
+  "pictureStyleLadderNote": "Fidelity from least to most. lowfi is the default. Flex with --style quick|faces|lowfi|illustration."
+}

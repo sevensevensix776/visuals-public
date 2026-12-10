@@ -1,0 +1,8 @@
+#!/bin/sh
+# Prints the prompt text for a picture style, so image-gen-go matches the rest.
+# Usage: image-gen-go "A person at a whiteboard. $(visuals-style lowfi)"
+exec node -e '
+const t = JSON.parse(require("fs").readFileSync(process.argv[1] + "/theme/776.json", "utf8")).pictureStyles;
+const s = t[process.argv[2]];
+if (!s) { console.error("styles: " + Object.keys(t).join(" ")); process.exit(1); }
+console.log(s);' "$(dirname "$(realpath "$0")")/.." "${1:-lowfi}"

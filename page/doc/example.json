@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "title": "While You Were Away",
+  "eyebrow": "Catch-up, 10:20 to 14:05",
+  "heading": "Three things wait on you. Everything else ran.",
+  "lede": "While you were out, 14 jobs ran, 2 deploys went live and **3 decisions** are yours. Start with decision 1: it blocks the other two.",
+  "tiles": [
+    {"value": "3", "label": "decisions for you", "hot": true},
+    {"value": "14", "label": "jobs ran clean", "detail": ["3 nightly syncs, 4 backup checks and 7 index jobs. Hover any **dotted** text for more context.", "Source: scheduler log, `10:20` to `14:05`."]},
+    {"value": "2", "label": "deploys live"},
+    {"value": "0", "label": "failures"}
+  ],
+  "sections": [
+    {
+      "heading": "Needs you",
+      "note": "your pick is first in each row",
+      "kind": "decisions",
+      "items": [
+        {
+          "title": "Ship the invoice parser",
+          "sub": "blocks decisions 2 and 3",
+          "pick": "Yes, deploy it now",
+          "state": "open",
+          "open": true,
+          "why": ["All 12 sample invoices parse to the [[cent|Compared as exact decimals, not floats. **12 of 12** totals matched the vendor PDF.]].", "Nothing else is queued behind it."],
+          "example": ["Before: invoice `INV-2041` needed 4 manual edits. After: 0 edits, total **$1,284.50** matches."],
+          "risk": "A new vendor format could fail. It fails closed: the invoice goes to review, nothing is written.",
+          "proof": ["`go test ./...` green", "Read-back of 12 rows matched"]
+        },
+        {
+          "title": "Archive the old reports folder",
+          "sub": "412 files",
+          "pick": "Archive, keep 90 days",
+          "state": "open",
+          "why": ["No file was opened in 8 months."],
+          "example": ["`reports/2025-q1/summary.pdf`: last opened 2026-02-03, 14 months old."],
+          "risk": "Someone needs a file within 90 days. The archive is restorable in one command.",
+          "proof": ["File list checked against access log"]
+        },
+        {
+          "title": "Rotate the shared API key",
+          "sub": "done for you",
+          "pick": "Rotated at 11:40",
+          "state": "done",
+          "why": ["The key was 11 months old."],
+          "proof": ["New key accepted by 3 of 3 callers"]
+        }
+      ],
+      "reply": {"text": "1 yes\n2 archive\n3 ok"}
+    },
+    {
+      "heading": "What ran",
+      "kind": "accordion",
+      "items": [
+        {
+          "title": "Nightly sync",
+          "sub": "ran 3 times",
+          "pill": "clean",
+          "body_md": ["Pulled **212** records, wrote 212, skipped 0.", "Last run `13:55`."],
+          "table": {"columns": ["Run", "Rows", "Result"], "rows": [["10:30", "70", "ok"], ["12:15", "71", "ok"], ["13:55", "71", "ok"]]}
+        },
+        {
+          "title": "Backup check",
+          "pill": "clean",
+          "body_md": ["All 4 backups under 24 hours old."]
+        }
+      ]
+    },
+    {
+      "heading": "Deploys",
+      "kind": "table",
+      "columns": ["Service", "Commit", "Live at"],
+      "rows": [["api", "`a1b2c3d`", "11:02"], ["jobs", "`e4f5a6b`", "12:48"]],
+      "row_details": ["Parser plus a schema fix. Went live after the health check passed at `11:02`.", ""]
+    },
+    {
+      "heading": "Your window",
+      "note": "away 10:20 to 14:05",
+      "kind": "timeline",
+      "lanes": ["You", "Sessions", "Deploys"],
+      "start": "10:00",
+      "end": "15:00",
+      "shade": [{"from": "10:20", "to": "14:05", "label": "away"}],
+      "events": [
+        {"lane": "You", "at": "10:20", "label": "left", "tone": "you"},
+        {"lane": "You", "at": "14:05", "label": "back", "tone": "you"},
+        {"lane": "Sessions", "at": "10:45", "label": "parser built", "tone": "live"},
+        {"lane": "Sessions", "at": "11:10", "label": "tests green", "tone": "live"},
+        {"lane": "Sessions", "at": "11:25", "label": "key rotated", "tone": "live", "detail": "The old key was 11 months old. The new key was accepted by **3 of 3** callers."},
+        {"lane": "Sessions", "at": "13:30", "label": "waiting on decision 1", "tone": "waiting"},
+        {"lane": "Deploys", "at": "11:02", "label": "api live", "tone": "live"},
+        {"lane": "Deploys", "at": "12:48", "label": "jobs live", "tone": "live"}
+      ]
+    },
+    {
+      "heading": "Next",
+      "kind": "cards",
+      "items": [
+        {"title": "After your yes", "body_md": ["Deploy the parser.", "Archive the folder."]},
+        {"title": "Not started", "body_md": ["Vendor format review waits for 3 more invoices."]}
+      ]
+    },
+    {
+      "heading": "Notes",
+      "kind": "list",
+      "items": ["Nothing was sent outside.", "No money was spent."]
+    },
+    {
+      "heading": "Write here",
+      "kind": "notes",
+      "lines": 6
+    }
+  ],
+  "foot": "Built with `page`. Times are Pacific."
+}

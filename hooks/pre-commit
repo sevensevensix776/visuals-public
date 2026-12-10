@@ -1,0 +1,51 @@
+#!/bin/sh
+# visuals pre-commit: the page tests when the commit touches page/, then the theme gate and diagram-gen tests.
+# Install: ln -sf ../../hooks/pre-commit .git/hooks/pre-commit
+# Why: a change to page/tokens/house.json once left `go test ./...` in page/ red for a day; nothing ran the suite at commit time.
+# Skip the page tests once with SKIP_PAGE_TESTS=1. To run your own extra check first, set VISUALS_EXTRA_PRECOMMIT=/path/to/script.
+root=$(git rev-parse --show-toplevel) || exit 2
+if [ -n "$VISUALS_EXTRA_PRECOMMIT" ] && [ -x "$VISUALS_EXTRA_PRECOMMIT" ]; then
+	"$VISUALS_EXTRA_PRECOMMIT" || exit 1
+fi
+if [ -z "$SKIP_PAGE_TESTS" ] && git diff --cached --name-only | grep -q '^page/'; then
+	# Test the STAGED page/, not the working tree: this tree is shared, and another session's unsaved edit must not
+	# fail (or pass) this commit.
+	tmp=$(mktemp -d "${TMPDIR:-/tmp}/visuals-precommit.XXXXXX") || exit 2
+	trap 'rm -rf "$tmp"' EXIT
+	git ls-files -z -- page | xargs -0 git checkout-index --prefix="$tmp/" -- || exit 2
+	out=$(cd "$tmp/page" && go test ./... 2>&1) || {
+		echo "$out" | grep -E '^(--- FAIL|FAIL|\s+\S+_test\.go)' | head -20
+		echo "pre-commit: go test ./... in page/ failed. Fix it (golden change on purpose: go test ./doc -run TestGolden -update), or SKIP_PAGE_TESTS=1 to skip once."
+		exit 1
+	}
+fi
+# Theme gate + diagram-gen tests, on the STAGED tree (same reason as above). Runs when the commit touches
+# diagram-gen/, theme/, docs/styles/, infographic/ or icons/. theme/check.mjs globs every engine file for typed colours.
+# Tests run in parallel (about 7 s). test-dual.mjs (21 s, renders every embed mode twice) runs only when dual.mjs,
+# render.mjs, theme/776.json or theme/fonts/ is staged, or with FULL_TESTS=1. Skip once with SKIP_DIAGRAM_TESTS=1.
+if [ -z "$SKIP_DIAGRAM_TESTS" ] && git diff --cached --name-only | grep -qE '^(diagram-gen|theme|docs/styles|infographic|icons)/'; then
+	tmp2=$(mktemp -d "${TMPDIR:-/tmp}/visuals-precommit.XXXXXX") || exit 2
+	trap 'rm -rf "$tmp" "$tmp2"' EXIT
+	git ls-files -z -- diagram-gen theme docs/styles infographic icons | xargs -0 git checkout-index --prefix="$tmp2/" -- || exit 2
+	[ -d "$root/diagram-gen/node_modules" ] && ln -s "$root/diagram-gen/node_modules" "$tmp2/diagram-gen/node_modules"
+	out=$(node "$tmp2/theme/check.mjs" 2>&1) || {
+		echo "$out" | head -20
+		echo "pre-commit: theme gate failed. A colour belongs in theme/776.json or a pack; a real exception goes in ALLOW in theme/check.mjs with a reason."
+		exit 1
+	}
+	tests=$(cd "$tmp2/diagram-gen" && ls test-*.mjs)
+	if [ -z "$FULL_TESTS" ] && ! git diff --cached --name-only | grep -qE '^(diagram-gen/(dual|render)\.mjs|theme/(776\.json|fonts/))'; then
+		tests=$(echo "$tests" | grep -v '^test-dual')
+	fi
+	pids=""
+	for t in $tests; do
+		(cd "$tmp2/diagram-gen" && node "$t" >"$tmp2/$t.log" 2>&1) &
+		pids="$pids $!:$t"
+	done
+	fail=0
+	for p in $pids; do
+		wait "${p%%:*}" || { fail=1; echo "pre-commit: ${p##*:} failed:"; tail -8 "$tmp2/${p##*:}.log"; }
+	done
+	[ $fail -eq 0 ] || { echo "pre-commit: diagram-gen tests failed. SKIP_DIAGRAM_TESTS=1 to skip once."; exit 1; }
+fi
+exit 0

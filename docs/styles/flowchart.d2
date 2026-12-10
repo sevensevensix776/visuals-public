@@ -1,0 +1,10 @@
+direction: right
+ask: { shape: rectangle; label: |md **Founder asks**<br/>for an intro | }
+fit: Good fit? { shape: diamond; class: accent }
+draft: { shape: rectangle; label: |md **Draft the note**<br/>Claude writes, you edit | }
+later: Not now { class: dim }
+send: Send it { class: accent }
+ask -> fit { class: accent }
+fit -> draft: yes { class: accent }
+fit -> later: no { class: dash }
+draft -> send { class: accent }

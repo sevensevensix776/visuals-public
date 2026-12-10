@@ -1,0 +1,11 @@
+# A generic cash bridge in $M. The "=" line is computed from the running sum, never typed.
+title: Cash, start of year to end
+prefix: $
+suffix: M
+Cash at start, 120
+Payroll, -70
+Hosting and tools, -15
+Customer revenue, +40
+Seed raise, +60
+Office and travel, -10
+= Cash at end

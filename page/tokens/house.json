@@ -1,0 +1,140 @@
+{
+  "$comment": "The ONE design-token source: the 776 page look (\"house\") and the Cortana apps (\"Field\": color, space, radius, layout, motion, type, glass). Edit here, then run `go run ./cmd/tokens` in visuals/page: it writes cortana/clients/apple/Shared/Theme+Tokens.swift and tokens/dist/house.css; the page CSS is read from this file at run time. Rules for the app tokens: cortana/docs/DESIGN.md. A color value \"@--name\" follows that house variable (the Saga colours do). Key order is data (outputs are compared byte for byte).",
+  "name": "Field",
+  "version": 1,
+  "color": {
+    "bg":           { "light": "#F6F7FC", "dark": "#0A0C18", "role": "window / page ground" },
+    "surface":      { "light": "#FFFFFF", "dark": "#151834", "role": "cards, sheets, the user bubble in dark" },
+    "surface2":     { "light": "#EDEFF9", "dark": "#1B1F42", "role": "raised or pressed surface; user bubble in light; code ground" },
+    "hairline":     { "light": "#DFE2F0", "dark": "#232746", "role": "dividers and 1px card strokes; never text" },
+    "ink":          { "light": "#12142A", "dark": "#E6E8F6", "role": "primary text" },
+    "muted":        { "light": "#5E6285", "dark": "#8589B5", "role": "secondary text, meta, icons at rest (AA on bg and surface)" },
+    "faint":        { "light": "#A3A7C2", "dark": "#4A4E74", "role": "placeholder, disabled, decorative only (fails AA on purpose: never for information)" },
+    "accent":       { "light": "#4453C9", "dark": "#9DB0FF", "role": "periwinkle: the ONE active colour. Live state, the primary action, links" },
+    "accentBright": { "light": "#5B6BE0", "dark": "#C3D2FF", "role": "hover / pressed / emphasis of accent" },
+    "onAccent":     { "light": "#FFFFFF", "dark": "#0A0C18", "role": "text and glyphs on an accent fill" },
+    "good":         { "light": "#1E8452", "dark": "#4CC38A", "role": "ok, done, delivered" },
+    "warn":         { "light": "#9A6200", "dark": "#E8B04B", "role": "attention, paused, blocked, over soft cap" },
+    "bad":          { "light": "#C8283A", "dark": "#F2555A", "role": "failed, rejected, unreachable, destructive" },
+    "external":     { "light": "#0F766E", "dark": "#2DD4BF", "role": "provenance: an answer from an external model or the web" },
+    "work":         { "light": "#8A3FA8", "dark": "#D6A0F0", "role": "776 work: the tag and leading bar on a work to-do in Lists" },
+    "svcOpenrouter": { "light": "#5B4FCF", "dark": "#A99BFF", "role": "chart series + cost card: OpenRouter (the SAME colour in the cards and the chart legend)" },
+    "svcElevenlabs": { "light": "#BE185D", "dark": "#F472B6", "role": "chart series + cost card: ElevenLabs" },
+    "svcDeepgram":   { "light": "#0E7490", "dark": "#22D3EE", "role": "chart series + cost card: Deepgram" },
+    "svcOther":      { "light": "#6B7280", "dark": "#9CA3AF", "role": "chart series + cost card: any other service" },
+    "chart1": { "light": "#4453C9", "dark": "#7088F0", "role": "reply charts: series 1, in fixed order, never cycled (dataviz validator: all six checks pass on surface, both modes)" },
+    "chart2": { "light": "#E0662F", "dark": "#E0662F", "role": "reply charts: series 2" },
+    "chart3": { "light": "#17A374", "dark": "#17A374", "role": "reply charts: series 3" },
+    "chart4": { "light": "#C98500", "dark": "#C98500", "role": "reply charts: series 4" },
+    "chart5": { "light": "#D9558A", "dark": "#D9558A", "role": "reply charts: series 5" },
+    "chart6": { "light": "#8A5BD6", "dark": "#9478EC", "role": "reply charts: series 6. A 7th series folds into Other (svcOther), never a new hue" },
+    "paper": { "light": "#F4F0E8", "dark": "#1B1915", "role": "reader: the warm paper ground of a document (docs/design/reader.md)" },
+    "paperInk": { "light": "#2A2621", "dark": "#E6E0D4", "role": "reader: body text on paper" },
+    "paperMuted": { "light": "#6F685C", "dark": "#A39B8C", "role": "reader: meta on paper (path, date, the live summary); AA on paper" },
+    "paperFaint": { "light": "#ADA594", "dark": "#5C564B", "role": "reader: paragraph numbers in the margin; decorative only" },
+    "paperRule": { "light": "#E3DCCD", "dark": "#2E2A24", "role": "reader: rules, table lines and quote bars on paper" },
+    "paperCode": { "light": "#EBE5D8", "dark": "#24211C", "role": "reader: the code and table-header ground on paper" },
+    "sagaBg":        { "light": "@--bg", "dark": "@--bg", "role": "Saga (Docket page) ground: the page background of the decision card. Source: visuals/page/doc/style.go --bg" },
+    "sagaPanel":     { "light": "@--panel", "dark": "@--panel", "role": "Saga: panel, the Next row and the answer buttons (--panel)" },
+    "sagaFg":        { "light": "@--fg", "dark": "@--fg", "role": "Saga: headline and bold ink (--fg)" },
+    "sagaBody":      { "light": "@--body", "dark": "@--body", "role": "Saga: body text (--body)" },
+    "sagaMuted":     { "light": "@--muted", "dark": "@--muted", "role": "Saga: secondary text (--muted)" },
+    "sagaLine":      { "light": "~--line", "dark": "~--line", "role": "Saga: row rules and button strokes (--line composited over --bg to an opaque colour)" },
+    "sagaAccent":    { "light": "@--accent", "dark": "@--accent", "role": "Saga: the purple, the pick chip and the main button (--accent)" },
+    "sagaAccentInk": { "light": "@--accent-ink", "dark": "@--accent-ink", "role": "Saga: the Decision kicker (--accent-ink)" },
+    "sagaOnAccent":  { "light": "#FFFFFF", "dark": "#FFFFFF", "role": "Saga: text on the purple fill" },
+    "sagaGood":      { "light": "@--good", "dark": "@--good", "role": "Saga: done (--good)" },
+    "sagaBad":       { "light": "@--bad", "dark": "@--bad", "role": "Saga: failed (--bad)" }
+  },
+  "space": { "xxs": 2, "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 20, "xxl": 24, "x3": 32, "x4": 48 },
+  "radius": { "xs": 0, "sm": 2, "md": 3, "lg": 4, "xl": 4, "pill": 999 },
+  "layout": {
+    "readingWidth": 760, "composerMaxWidth": 760, "gutterPhone": 16, "gutterMac": 28, "sidebarMac": 220, "hitTarget": 44,
+    "streamGutter": 20, "messageGap": 14, "bubblePadX": 14, "bubblePadY": 9, "bubbleRadius": 4, "bubbleInset": 76,
+    "chatLineGap": 4, "separatorTop": 6, "filterBarHeight": 36, "fieldHeight": 40,
+    "drawerWidth": 318, "drawerInset": 22, "drawerRowHeight": 44, "drawerSubInset": 56, "drawerGroupTop": 12,
+    "$swift:saga": "Saga decision card (visuals/page/doc/mdext.go .ask): pt = the CSS px",
+    "$comment": "The second row is the phone rhythm read from docs/design/refs/topic-filter-mockups.html; before/after table in docs/design/mobile.md §13. chatLineGap = extra points between lines of 16 pt stream text (~1.45)."
+  },
+  "motion": {
+    "quick": 0.15,
+    "standard": 0.25,
+    "slow": 0.4,
+    "springResponse": 0.35,
+    "springDamping": 0.85,
+    "$comment": "seconds. Spring for anything that moves, ease-out for fades. Reduce Motion: fades only, no scale or travel."
+  },
+  "type": {
+    "$comment": "Semantic text styles. Apple platforms use the named SwiftUI text style (Dynamic Type); the pt sizes are the defaults at Large (iOS) and on macOS, and drive the web scale. Weights: 400 regular, 500 medium, 600 semibold, 700 bold.",
+    "display":  { "style": "title2",   "weight": 700, "ios": 22, "mac": 17, "web": 24, "line": 1.25 },
+    "title":    { "style": "title3",   "weight": 600, "ios": 20, "mac": 15, "web": 20, "line": 1.3 },
+    "headline": { "style": "headline", "weight": 600, "ios": 17, "mac": 13, "web": 16, "line": 1.35 },
+    "body":     { "style": "body",     "weight": 400, "ios": 17, "mac": 13, "web": 16, "line": 1.5 },
+    "callout":  { "style": "callout",  "weight": 400, "ios": 16, "mac": 12, "web": 15, "line": 1.45 },
+    "subhead":  { "style": "subheadline", "weight": 400, "ios": 15, "mac": 11, "web": 14, "line": 1.4 },
+    "caption":  { "style": "caption",  "weight": 400, "ios": 12, "mac": 10, "web": 12.5, "line": 1.35 },
+    "micro":    { "style": "caption2", "weight": 600, "ios": 11, "mac": 10, "web": 11, "line": 1.3 },
+    "code":     { "style": "callout",  "weight": 400, "ios": 15, "mac": 12, "web": 14, "line": 1.5, "mono": true }
+  },
+  "font": {
+    "sans": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro\", \"Inter\", \"Segoe UI Variable\", \"Segoe UI\", Roboto, system-ui, sans-serif",
+    "mono": "ui-monospace, \"SF Mono\", SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace"
+  },
+  "glass": {
+    "tintOpacityDark": 0.72,
+    "tintOpacityLight": 0.55,
+    "webBlur": 24,
+    "webSaturate": 1.6,
+    "$comment": "Glass is for the control layer only (bars, the composer, floating panels, toasts). Tint = bg at this opacity."
+  },
+  "shadow": {
+    "float": { "y": 12, "blur": 32, "opacityLight": 0.14, "opacityDark": 0.45 },
+    "card":  { "y": 1,  "blur": 2,  "opacityLight": 0.06, "opacityDark": 0.0 }
+  }
+  ,
+  "house": {
+    "$comment": "The web page look (doc/style.go, doc/family.go). Light mode: docs/STYLE.md. Dark mode: the same values as theme/776.json colors (a test keeps them equal). Order of keys = order in the emitted CSS.",
+    "font": { "family": "Switzer", "fallback": "\"Helvetica Neue\", Helvetica, Arial, sans-serif", "mono": "ui-monospace,Menlo,monospace" },
+    "light": {
+      "--tipbg": "#fff", "--tipline": "rgba(23,32,50,.16)", "--bg": "#e7e6de", "--panel": "#f4f3ee", "--fg": "#101110", "--body": "#2b2b29",
+      "--muted": "#65645e", "--line": "rgba(16,17,16,.14)", "--accent": "#776bce", "--accent-fill": "#7367c7", "--accent-ink": "#3c3776", "--soft": "rgba(119,107,206,.12)",
+      "--bad": "#b5544f", "--good": "#3f7d5a"
+    },
+    "dark": {
+      "--bg": "#101110", "--panel": "#1a1a19", "--fg": "#e7e6de", "--body": "#c9c8c0", "--muted": "#a6a69e", "--line": "rgba(231,230,222,.16)",
+      "--accent": "#776bce", "--accent-fill": "#7367c7", "--accent-ink": "#aca4e1", "--soft": "rgba(119,107,206,.18)", "--good": "#8fc7a3",
+      "--tipbg": "var(--panel)", "--tipline": "var(--line)", "color-scheme": "dark"
+    },
+    "print": {
+      "--bg": "#fff", "--panel": "#fff", "--fg": "#000", "--body": "#000", "--muted": "#444", "--line": "#000", "--accent": "#000",
+      "--accent-ink": "#000", "--soft": "#fff", "--good": "#000", "--bad": "#000", "color-scheme": "light"
+    },
+    "ask": {
+      "$comment": "The ASK card, ONE set of values: doc/mdext.go and doc/answer.go fill their CSS from these keys, and tokens/swift.go derives the app card (Layout.saga*, px = pt) from the same keys.",
+      "--ask-top-rule": "2px", "--ask-pad-top": "12px", "--ask-below": "34px", "--ask-number-col": "44px", "--ask-col-gap": "16px",
+      "--ask-number": "34px", "--ask-number-tracking": "-.03em", "--ask-kicker": "11px", "--ask-kicker-tracking": ".08em", "--ask-meta-gap": "12px",
+      "--ask-question": "21px", "--ask-question-tracking": "-.03em", "--ask-question-top": "2px", "--ask-rows-top": "12px",
+      "--ask-label-col": "116px", "--ask-row-gap": "14px", "--ask-row-pad": "9px", "--ask-row-label": "13.5px",
+      "--ask-list-indent": "18px", "--ask-list-gap": "4px", "--ask-value": "15px",
+      "--ask-next-bar": "3px", "--ask-next-pad": "12px", "--ask-next-radius": "4px",
+      "--ask-reply-top": "10px", "--ask-reply-gap": "8px", "--ask-button": "13px", "--ask-button-pad": "8px 14px", "--ask-button-radius": "4px",
+      "--ask-chip-top": "8px", "--ask-chip-pad": "6px 14px", "--ask-hint": "12px",
+      "--ask-m-number-col": "30px", "--ask-m-col-gap": "10px", "--ask-m-number": "24px", "--ask-m-row-gap": "2px"
+    },
+    "ask_app": {
+      "$comment": "Where the phone keeps a different value from the page: an explicit offset in px, added to the house.ask value. Layout.<name> = the page key + this. The phone stacks a row label over its value, so its gaps differ from the page grid. A page change still moves the app; the offset keeps today's look. Names are the Layout.saga* constants in tokens/derive.go.",
+      "sagaRowPad": "-1px", "sagaRowGap": "-10px", "sagaQuestionTop": "2px", "sagaRowsTop": "-4px",
+      "sagaChipTop": "-6px", "sagaChipPadH": "-2px", "sagaButtonPadH": "2px"
+    },
+    "family": {
+      "light": {
+        "--bg": "#faf7ec", "--panel": "#fffdf6", "--fg": "#072357", "--body": "#26324f", "--muted": "#5d6783", "--accent": "#072357", "--accent-fill": "#072357",
+        "--accent-ink": "#072357", "--gold": "#c99a2a", "--soft": "rgba(7,35,87,.07)", "--line": "rgba(7,35,87,.16)"
+      },
+      "dark": {
+        "--bg": "#0b1630", "--panel": "#111f3f", "--fg": "#faf7ec", "--body": "#d9dcea", "--muted": "#9aa4c2", "--accent": "#dab14d", "--accent-fill": "#dab14d",
+        "--accent-ink": "#e6c46e", "--gold": "#dab14d", "--soft": "rgba(218,177,77,.16)", "--line": "rgba(250,247,236,.14)"
+      }
+    }
+  }
+}

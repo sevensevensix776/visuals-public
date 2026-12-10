@@ -1,0 +1,10 @@
+direction: right
+pic: { shape: rectangle; label: |md **A picture**<br/>visuals-image | }
+sys: { shape: rectangle; label: |md **A system**<br/>diagram | }
+idea: { shape: rectangle; label: |md **An idea with a shape**<br/>a small SVG script | }
+frame: { shape: rectangle; class: accent; label: |md **The frame**<br/>infographic | }
+post: X or LinkedIn { class: dim }
+pic -> frame: PNG { class: dash }
+sys -> frame: SVG { class: dash }
+idea -> frame: SVG { class: dash }
+frame -> post { class: accent }

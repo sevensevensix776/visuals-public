@@ -1,0 +1,4 @@
+{"source":"sample","as_of":"2026-11-23T10:05:00-08:00","tiles":[
+ {"value":"236","label":"MCP calls today","detail":"4 people; yesterday by now: 198","spark":[3,5,2,8,13,21,9,4]},
+ {"value":"1,204","label":"MCP calls, 7 days","spark":[120,180,160,240,210,60,236]},
+ {"value":"3","label":"initialize rejects","hot":true}]}

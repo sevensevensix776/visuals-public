@@ -1,0 +1,20 @@
+direction: right
+people: Team { class: zone
+  you: You { class: accent }
+}
+tools: visuals { class: zone
+  theme: { shape: rectangle; class: accent; label: |md **theme/776.json**<br/>colours, font, styles | }
+  diagram: diagram
+  infographic: infographic
+  images: image-gen-go
+  theme -> diagram { class: dash }
+  theme -> infographic { class: dash }
+  theme -> images { class: dash }
+}
+out: Output { class: zone
+  post: Post image { class: dim }
+  doc: Doc or deck { class: dim }
+}
+people.you -> tools.theme: ask { class: accent }
+tools.infographic -> out.post { class: accent }
+tools.diagram -> out.doc

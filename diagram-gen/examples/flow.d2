@@ -1,0 +1,15 @@
+# A neutral d2 example — same tool, the graduation-path engine (better layout).
+# d2 themes itself via --theme ids from the pack; it doesn't use VAR_ tokens.
+direction: right
+
+in: "Request received" { shape: oval }
+auth: "Authenticated?" { shape: diamond }
+handle: "Handle request"
+deny: "401 Unauthorized"
+resp: "Send response" { shape: oval }
+
+in -> auth
+auth -> handle: yes
+auth -> deny: no
+handle -> resp
+deny -> resp

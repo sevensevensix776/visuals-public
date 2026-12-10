@@ -1,0 +1,11 @@
+{
+  "kicker": "Building with AI",
+  "headline": "It wanders. It still gets there first.",
+  "aside": "Coding with AI is not a straight path. Still faster than slow and careful.",
+  "figure": "ai-meander.svg",
+  "legend": [
+    { "label": "With AI", "text": "meanders, 8 hours" },
+    { "label": "Slow and methodical", "text": "straight, 24 hours", "dim": true }
+  ],
+  "footer": "Each dot is one hour of work."
+}

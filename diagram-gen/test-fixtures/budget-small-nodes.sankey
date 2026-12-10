@@ -1,0 +1,16 @@
+# Shape of a real repro: a node and a long-named sibling whose labels touched.
+title: Anonymised repro: long sibling label
+prefix: $
+accent: Car
+Income A,Household,12536
+Income B,Household,9313
+Savings,Household,7753
+Household,Home,8280
+Household,School,7939
+Household,Giving,3808
+Household,Family,2978
+Household,Other,2882
+Household,Food,2056
+Household,Car,1659
+Car,Vehicle,993
+Car,"Insurance, gas, parking",666

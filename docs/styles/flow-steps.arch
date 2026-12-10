@@ -1,0 +1,21 @@
+title: How a parcel handoff becomes proof of delivery
+subtitle: Before, a trip completed at drop-off with no record of the handoff. Now it waits for the recipient.
+size: flow
+start: pin
+node pin @1,1 accent: Create a PIN at parcel booking
+node arrive @2,1 accent: Record drop-off arrival
+node reject @1,2: Reject without asking the car to unlock
+node check @2,2 accent: Check the recipient's PIN
+node unlock @3,2 accent: Ask the car to unlock the trunk
+node camera @1,3 accent: Request a cabin camera check
+node closed @2,3 accent: Recipient reports the trunk closed
+node used @3,3 accent: Recheck the PIN and record it as used
+node done @1,4 accent: Complete delivery and save photo proof
+edge pin -> arrive accent: When the parcel reaches drop-off
+edge arrive -> check accent: The PIN expires 30 minutes after arrival
+edge check -> reject dash: Not at drop-off, or the PIN is used, expired or wrong
+edge check -> unlock accent: At drop-off with a matching, unused, unexpired PIN
+edge unlock -> used accent: The car accepts; both adapters refuse while moving
+edge used -> closed accent: After the recipient takes the parcel
+edge closed -> camera accent: Unlock is on record and the trip waits for handoff
+edge camera -> done accent: The camera request is accepted

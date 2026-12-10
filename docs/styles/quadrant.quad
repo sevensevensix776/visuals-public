@@ -1,0 +1,18 @@
+# Effort vs impact for eight made-up product ideas. x = effort, y = impact (0 to 10).
+title: Effort vs impact
+x: Low effort -> High effort
+y: Low impact -> High impact
+q1: Big bets
+q2: Do first
+q3: Fill-ins
+q4: Skip
+accent: Saved searches
+
+Saved searches, 2, 9
+Dark mode, 3, 6
+Bulk export, 4, 4
+Email digest, 3, 8
+Mobile widget, 7, 7
+Custom reports, 9, 8
+Theme editor, 8, 2
+Keyboard shortcuts, 2, 3

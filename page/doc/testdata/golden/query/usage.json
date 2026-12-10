@@ -1,0 +1,5 @@
+{"source":"sample request logs","as_of":"2026-11-23T22:30:03Z",
+ "query":"SELECT day AS Day, person AS Person, area AS Area, kind AS Kind, count(*) AS Calls FROM grain GROUP BY 1,2,3,4",
+ "params":{"today":"2026-11-23"},
+ "columns":["Day","Person","Area","Kind","Calls"],
+ "rows":[["2026-11-21","sam","Notes","read",4],["2026-11-22","sam","Notes","write",2],["2026-11-22","riley","Email","read",5],["2026-11-23","riley","Email","read",3],["2026-11-23","</script><b>x","Notes","read",1]]}

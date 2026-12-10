@@ -1,0 +1,9 @@
+shape: sequence_diagram
+you: You
+claude: Claude Code
+tool: infographic
+you -> claude: "Make a share image of this idea" { class: accent }
+claude -> tool: Writes the spec, renders
+tool -> claude: PNG { class: dash }
+claude -> you: Opens it for you to read { class: dash }
+you -> claude: "Shorter headline" { class: accent }

@@ -1,0 +1,21 @@
+{"v":1,"title":"All Kinds","eyebrow":"Fixture + test","heading":"Every kind, **made up** [[here|Context with `code` and https://example.com/a?b=1&c=2.]].","lede":"1 + 1 = 2 & \"quotes\" 'single' <tag> [link](https://example.com/x+y?q=a b)","dense":false,
+"stats":[{"value":"8","label":"meetings","href":"#calls"},{"value":"73 / 55","label":"Mostly cloudy","icon":"cloudy","spark":[55,60,73,66],"spark_now":2,"hot":true}],
+"tiles":[{"value":"3+","label":"decisions","hot":true},{"value":"68°","label":"rain","icon":"rain","detail":["one **bold**","two + three"]}],
+"sections":[
+{"heading":"Calls","note":"pick first","anchor":"calls","kind":"decisions","filter_by":"tags","filter_key":"domain","filter_tags":["To try","side"],"facet_tags":["Asgard","776"],"facet_key":"realm","items":[
+ {"title":"Ship parser 2 + 2","sub":"blocks <b>","pick":"Yes","open":true,"why":["12 of 12"],"example":["`a+b`"],"risk":"none at 0","proof":["ok 1"],"tags":["alpha","To try"],"facet":"776","pill_detail":"pill says 1"},
+ {"title":"Archive 412","pick":"Keep","state":"done","tags":["beta"],"facet":"Asgard","ask":{"name":"pin-a","id":"o-123","options":["Take it's pick","No"],"choices":[2,1]}},
+ {"title":"Hold 9","n":7,"pick":"Wait","state":"hold"}],"reply":{"text":"1 yes\n2 <no> + more"}},
+{"heading":"Ran","kind":"accordion","items":[{"title":"Sync <x>","sub":"3 times","pill":"**clean**","pill_detail":["a"],"body_md":["Pulled **212**."],"table":{"columns":["Run + 1","Rows"],"rows":[["10:30","70"],["12:15","a+b"]],"row_details":["why 1",""]},"open":true},{"title":"Backup","body_md":["ok"]},{"title":"Empty"}]},
+{"heading":"Deploys","kind":"table","columns":["Service","Commit"],"rows":[["api","`a1b2`"],["jobs","[x](https://example.com/c)"]],"row_details":["detail",""]},
+{"heading":"Window","kind":"timeline","lanes":["You","Jobs"],"start":"10:00","end":"15:00","shade":[{"from":"10:20","to":"14:05","label":"away"}],"events":[{"lane":"You","at":"10:20","label":"left","tone":"you"},{"lane":"Jobs","at":"11:25","label":"key + rotated","tone":"live","detail":"old key"},{"lane":"Jobs","at":"13:30","label":"waiting","tone":"waiting"}]},
+{"heading":"Next","kind":"cards","items":[{"title":"After","body_md":["Deploy.","Archive."]},{"title":"Later","body_md":[]}]},
+{"heading":"Notes","kind":"list","items":["Nothing + sent.","No `money`."]},
+{"heading":"Hours","kind":"hours","items":[{"label":"9a","icon":"rain","temp":"63°","rain":"97%","hot":true},{"label":"4p","icon":"cloudy","temp":"66°"}]},
+{"heading":"Strip","kind":"wxstrip","line":"Rain **early**.","now":"9a","items":[{"label":"6a","icon":"rain","temp":"55°","rain":"80%"},{"label":"9a","icon":"rain","temp":"60°","rain":"50%"},{"label":"12p","icon":"cloudy","temp":"68°"},{"label":"3p","icon":"clear-day","temp":"73°"},{"label":"6p","icon":"clear-day","temp":"64°"}]},
+{"heading":"Strip folded","kind":"wxstrip","fold":true,"line":"Dry.","items":[{"label":"6a","icon":"cloudy","temp":"55°"},{"label":"9a","icon":"cloudy","temp":"60°"}]},
+{"heading":"Bill","kind":"receipt","items":[{"label":"Lunch **big** [[x|ctx]]","value":"$1+2","note":"`n`"},{"label":"Total","value":"$3","sum":true}]},
+{"heading":"Shipped","kind":"shots","items":[{"title":"A + B","sub":"api","when":"12:00","before":"img/a_b.png","after":"img/after.png","clip":"c.mp4","body_md":["Did **it**."]},{"title":"None","missing":"backend only"},{"title":"Bad","after":"javascript:alert(1)"}]},
+{"heading":"Figure","kind":"figure","src":"img/after.png","alt":"made + up","caption":"cap **b**"},
+{"heading":"Write","kind":"notes","lines":3}
+],"foot":"Built 1 + 1."}

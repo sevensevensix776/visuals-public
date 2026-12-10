@@ -1,0 +1,3 @@
+#!/bin/sh
+# Works from anywhere, including through a symlink in ~/.local/bin.
+exec node "$(dirname "$(realpath "$0")")/render.mjs" "$@"

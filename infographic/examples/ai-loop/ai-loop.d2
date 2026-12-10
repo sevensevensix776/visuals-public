@@ -1,0 +1,9 @@
+direction: right
+you: { shape: rectangle; label: |md **You**<br/>say what you want | }
+ai: { shape: rectangle; label: |md **AI**<br/>writes a version | }
+check: { shape: rectangle; label: |md **Look at it**<br/>run it, read it | }
+ship: Ship it { class: accent }
+you -> ai: ask { class: accent }
+ai -> check: { class: accent }
+check -> you: not quite { class: dash }
+check -> ship: good { class: accent }

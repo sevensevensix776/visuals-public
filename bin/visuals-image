@@ -1,0 +1,10 @@
+#!/bin/sh
+# A picture in the 776 style. Defaults: doodle, medium quality, landscape.
+# Usage: visuals-image "A person at a whiteboard" [--style lowfi|sketch|line] [-o file.png] [other image-gen-go flags]
+ROOT=$(cd "$(dirname "$(realpath "$0")")/.." && pwd)
+[ -n "$1" ] || { echo 'usage: visuals-image "<subject>" [--style lowfi|sketch|line] [-o file.png]' >&2; exit 2; }
+subject=$1; shift
+style=lowfi
+if [ "$1" = "--style" ]; then style=$2; shift 2; fi
+text=$("$ROOT/bin/visuals-style" "$style") || exit 2
+exec "$ROOT/image-gen/go/bin/image-gen-go" "$subject. $text" -q medium -s 1536x1024 "$@"

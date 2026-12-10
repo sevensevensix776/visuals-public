@@ -1,0 +1,2 @@
+{"source":"sample","columns":["Tool","Calls","People","p95 ms","Hourly"],
+ "rows":[["search_docs",412,9,820,[0,0,1,3,5,8,6,4,2,1]],["get_report_data",120,4,1430,[0,1,0,2,4,3,1,0,0,0]],["find_meetings",88,6,300,[1,1,2,2,1,0,0,0,0,1]],["save_doc",40,3,610,[0,0,0,1,2,1,0,0,0,0]]]}

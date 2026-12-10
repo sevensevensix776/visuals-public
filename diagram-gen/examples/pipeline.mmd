@@ -1,0 +1,19 @@
+---
+title: Ship a change
+---
+flowchart LR
+  A[Open pull request]:::start --> B{CI green?}:::decide
+  B -->|no| D[Fix and push]:::work
+  D --> B
+  B -->|yes| C[Merge to main]:::work
+  C --> E[Deploy]:::done
+  E -.->|on failure| F[Roll back]:::blocked
+
+  %% Semantic classes using the pack's VAR_ tokens, so this ONE source is correct in
+  %% both light and dark AND under any --pack. See themes/README.md.
+  classDef start stroke:VAR_ACCENT,stroke-width:2px,fill:VAR_ACCENT_TINT,color:VAR_ACCENT_INK;
+  classDef decide stroke:VAR_LINE,fill:VAR_SURFACE,color:VAR_INK;
+  classDef work stroke:VAR_MUTED,fill:VAR_SURFACE,color:VAR_INK;
+  classDef done stroke:VAR_ACCENT,stroke-width:2px,fill:VAR_SURFACE,color:VAR_INK;
+  classDef blocked stroke:VAR_BLOCKED,fill:VAR_BLOCKED_TINT,color:VAR_BLOCKED,stroke-dasharray:5 4;
+  linkStyle 4 stroke:VAR_BLOCKED,stroke-dasharray:5 4;

@@ -1,0 +1,22 @@
+# Where a fund's dollars go. Round, made-up numbers in $M.
+# One flow per line: source,target,value
+title: Where a fund's dollars go
+accent: Seed
+prefix: $
+suffix: M
+
+Pension plans,Fund,40
+Endowments,Fund,35
+Family offices,Fund,25
+
+Fund,Seed,45
+Fund,Series A,35
+Fund,Reserves,10
+Fund,Fees,10
+
+Seed,Consumer,20
+Seed,Infrastructure,15
+Seed,Health,10
+Series A,Consumer,15
+Series A,Infrastructure,12
+Series A,Health,8

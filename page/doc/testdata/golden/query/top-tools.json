@@ -1,0 +1,4 @@
+{"source":"sample request logs","as_of":"2026-11-23T22:30:03Z",
+ "query":"SELECT tool AS Tool, count(*) AS Calls FROM tools GROUP BY tool ORDER BY Calls DESC LIMIT 5",
+ "params":{"today":"2026-11-23"},
+ "columns":["Tool","Calls"],"rows":[["find_meetings",291],["get_calendar",253],["read_inbox_thread",89]]}
