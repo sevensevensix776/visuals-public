@@ -23,3 +23,18 @@ Rules:
 - Do not hardcode a colour or font. They come from `theme/776.json`.
 - `visuals-image` needs `OPENAI_API_KEY`. If it is missing, tell the person to set it (`export OPENAI_API_KEY=...`). Never put a key in a file in this repo.
 - Nothing posts by itself. Hand the person the PNG.
+
+## Public mirror
+
+The public copy lives at https://github.com/sevensevensix776/visuals-public (branch `main`).
+
+- Each publish adds ONE commit, authored `visuals <noreply@example.com>`. The private history never goes there.
+- `bin/publish-public` exports `HEAD` of this repo, runs a privacy gate, and commits. It fails on any hit.
+- The script itself is not mirrored (it holds the banned-name list).
+- Default is a dry run. Nothing reaches the public repo without `--push`.
+- Commit your work here first: the export is `git archive HEAD`, so uncommitted files are not published.
+
+```
+bin/publish-public "message"          # dry run: gate, commit in a temp clone, print stat
+bin/publish-public "message" --push   # same, then push to visuals-public main
+```

@@ -48,14 +48,16 @@ export GEMINI_API_KEY=...        # Veo video only
 
 Get them at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) and [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 
-**Picture fidelity** is how much drawing goes into a picture. Pick it with `--style`, least to most:
+**Picture fidelity** is how much drawing goes into a picture. Pick it with `--style`, least to most. Same subject, four styles:
 
-| Style | What you get | Use it for |
-|---|---|---|
-| `quick` | Thin grey pencil doodle, a few strokes, dot eyes | A fast idea sketch |
-| `faces` | Same doodle with friendly faces | People-centred ideas |
-| `lowfi` (default) | Coloured pencil doodle, mostly outlines, soft purple accents | Most posts and docs |
-| `illustration` | Detailed coloured pencil, shading and depth | A hero image |
+![The same desk scene drawn at quick, faces, lowfi and illustration fidelity](docs/gallery/fidelity-ladder.png)
+
+| | Style | What you get | Use it for |
+|---|---|---|---|
+| <img src="docs/gallery/fidelity-quick.png" width="160"> | `quick` | Thin grey pencil doodle, a few strokes, dot eyes | A fast idea sketch |
+| <img src="docs/gallery/fidelity-faces.png" width="160"> | `faces` | Same doodle with friendly faces | People-centred ideas |
+| <img src="docs/gallery/fidelity-lowfi.png" width="160"> | `lowfi` (default) | Coloured pencil doodle, mostly outlines, soft purple accents | Most posts and docs |
+| <img src="docs/gallery/fidelity-illustration.png" width="160"> | `illustration` | Detailed coloured pencil, shading and depth | A hero image |
 
 Off the ladder: `sketch` (loose pencil, cross-hatching), `line` (one continuous purple line), `photo` and `photo-accent` (black and white documentary look). `visuals-style` lists them all; the prompt text for each lives in `theme/776.json`.
 
