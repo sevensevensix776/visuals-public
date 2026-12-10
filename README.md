@@ -29,7 +29,28 @@ Add `~/.local/bin` to your `PATH` if the installer tells you to.
 
 **Fonts.** The look uses the free font Switzer. Its licence does not let us ship the files, so get them from [fontshare.com/fonts/switzer](https://www.fontshare.com/fonts/switzer), put the four `.ttf` files in `theme/fonts/`, and run `./install.sh fonts`. Without them everything still works. You get your system sans-serif instead, and text widths are estimates. More in [`theme/fonts/README.md`](theme/fonts/README.md).
 
-**AI pictures** (doodles, the pictures inside share images) need an OpenAI key in your shell: `export OPENAI_API_KEY=...`. Diagrams, charts and pages need no key.
+## API keys and quality levels
+
+Most of visuals is free and needs no key. You add a key only for the level you want.
+
+| Level | What you get | Key | Cost |
+|---|---|---|---|
+| 0. No key | Diagrams, charts, Sankeys, 2x2s, report pages, share images with text only | none | free |
+| 1. AI pictures | Doodles, icons, the pictures inside share images | `OPENAI_API_KEY` | about $0.01 an image at medium quality |
+| 2. AI video | Short clips | `OPENAI_API_KEY` (Sora) or `GEMINI_API_KEY` (Veo) | $0.05 to $0.60 a second |
+
+**Set a key** in your shell profile (`~/.zshrc`), never in a file in this repo:
+
+```bash
+export OPENAI_API_KEY=sk-...     # level 1 and Sora video
+export GEMINI_API_KEY=...        # Veo video only
+```
+
+Get them at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) and [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+
+**Picture quality** is a dial on level 1. `visuals-image` uses medium, which is right for doodles and post pictures. Pass `--quality low` for quick drafts (cheaper) or `--quality high` for an icon or a hero image (costs more). The default model, `gpt-image-2.5-flare`, costs about a third of `gpt-image-2.6-flare`; pick 2.6 with `--model` only when 2.5 fails you.
+
+**See what you spent:** `image-gen-go spend`. Every paid call is logged on your Mac, and your provider's bill is the final word.
 
 ## Use it with an AI assistant
 
