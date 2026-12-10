@@ -48,7 +48,18 @@ export GEMINI_API_KEY=...        # Veo video only
 
 Get them at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) and [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 
-**Picture quality** is a dial on level 1. `visuals-image` uses medium, which is right for doodles and post pictures. Pass `--quality low` for quick drafts (cheaper) or `--quality high` for an icon or a hero image (costs more). The default model, `gpt-image-2.5-flare`, costs about a third of `gpt-image-2.6-flare`; pick 2.6 with `--model` only when 2.5 fails you.
+**Picture fidelity** is how much drawing goes into a picture. Pick it with `--style`, least to most:
+
+| Style | What you get | Use it for |
+|---|---|---|
+| `quick` | Thin grey pencil doodle, a few strokes, dot eyes | A fast idea sketch |
+| `faces` | Same doodle with friendly faces | People-centred ideas |
+| `lowfi` (default) | Coloured pencil doodle, mostly outlines, soft purple accents | Most posts and docs |
+| `illustration` | Detailed coloured pencil, shading and depth | A hero image |
+
+Off the ladder: `sketch` (loose pencil, cross-hatching), `line` (one continuous purple line), `photo` and `photo-accent` (black and white documentary look). `visuals-style` lists them all; the prompt text for each lives in `theme/776.json`.
+
+**Picture quality** is a separate dial on level 1. `visuals-image` uses medium, which is right for doodles and post pictures. Pass `--quality low` for quick drafts (cheaper) or `--quality high` for an icon or a hero image (costs more). The default model, `gpt-image-2.5-flare`, costs about a third of `gpt-image-2.6-flare`; pick 2.6 with `--model` only when 2.5 fails you.
 
 **See what you spent:** `image-gen-go spend`. Every paid call is logged on your Mac, and your provider's bill is the final word.
 
